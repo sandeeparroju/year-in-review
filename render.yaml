@@ -1,0 +1,21 @@
+# Render Blueprint: deploys the Java API as a free Docker web service.
+# The database lives on Neon (free Postgres), not on Render, because Render's free Postgres expires after 30 days.
+services:
+  - type: web
+    name: year-in-review-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL          # jdbc:postgresql://<neon-host>/<dbname>?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS    # your frontend origin, e.g. https://<user>.github.io
+        sync: false
+      - key: ADMIN_TOKEN     # optional: long random string, enables moderation deletes
+        sync: false
