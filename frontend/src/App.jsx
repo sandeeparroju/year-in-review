@@ -66,7 +66,6 @@ export default function App() {
 
       <MemoryWall shared={shared} />
       <Closing />
-      <footer>Made by <strong>{OWNER}</strong> · React, Java (Spring Boot) and PostgreSQL · 2026</footer>
     </>
   );
 }
